@@ -6,16 +6,19 @@
 usernames=("Loki" "Kullervo" "Temple")
 
 # create the users by looping through the array
-for usernames in "${usernames[@]}"
+for username in "${usernames[@]}"
 do
-    sudo userdel "$usernames"
-    sudo rm -rf "/home/$usernames"
-    sudo useradd -m "$usernames"
-    sudo -u "$usernames" mkdir -p "/home/$usernames/homework" "/home/$usernames/projects"
+    sudo userdel "$username"
+    sudo rm -rf "/home/$username"
+    sudo useradd -m "$username"
+    sudo -u "$username" mkdir -p "/home/$username/homework" "/home/$username/projects"
 done
 
 echo "Successfully created users"
 
-for Loki in "${usernames[@]}"
+for username in "${usernames[@]}"
 do
-    touch "/home/$Loki/homework/homework1.txt"
+    touch "/home/$username/homework/homework1.txt"
+done
+
+echo "Successfully created homework files for each user"
