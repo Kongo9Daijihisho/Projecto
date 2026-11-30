@@ -22,3 +22,5 @@ do
 done
 
 echo "Successfully created homework files for each user"
+
+#cat frost.txt | sort >> sorted.txt print echo the hting into that
