@@ -11,28 +11,31 @@ do
     sudo userdel "$username"
     sudo rm -rf "/home/$username"
     sudo useradd -m "$username"
-    #Gives user directory
+    #gives user directory
     sudo -u "$username" mkdir -p "/home/$username/homework" "/home/$username/projects"
 done
 echo "Successfully created users"
 
-#gives user 1/Loki a homework1 file with the word "answers" in it
+#gives user 1/Loki a homework1 file with the word answers in it
     touch "/home/Loki/homework/homework1.txt"
-    echo "My Answers" >> "/home/$Loki/homework/homework1.txt"
-done
+    echo "My Answers" >> "/home/Loki/homework/homework1.txt"
 echo "Successfully created homework files for each user"
 #creates a hard link to that file in user 2/Kullervo's homework directory, and a symbolic link to that file in user 3/Temple's homework directory.
-for username in "${usernames[@]}"
-do
 #Hard link
+echo "Creating hard link for Kullervo"
 ln "/home/Loki/homework/homework1.txt" "/home/Kullervo/homework/homework1.txt"
+echo "finished creating hard link for kullervo"
 #Symbolic link
-ln -s "/home/Temple/homework/homework1.txt" "/home/Loki/homework/homework1.txt"
+echo "Creating symbolic link for Temple"
+ln -s "/home/Loki/homework/homework1.txt" "/home/Temple/homework/homework1.txt"
+echo "finished creating hard link for Temple"
 
 for username in "${usernames[@]}"
 do
-    echo "/home/$Loki/homework/homework1.txt" "/home/$username/homework/homework1.txt" 
+    echo "Success"
+    cat "/home/$username/homework/homework1.txt"
 done
-
+echo "your work is now printed"
+echo "your useless script is now done"
 #ln ~/CourseFiles/Cybersecurity/documents/anthem.txt anthem2.txt hard link
 #ln -s ~/CourseFiles/Cybersecurity/documents/anthem.txt anthem3.txt symbolic link
