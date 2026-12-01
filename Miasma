@@ -11,16 +11,28 @@ do
     sudo userdel "$username"
     sudo rm -rf "/home/$username"
     sudo useradd -m "$username"
+    #Gives user directory
     sudo -u "$username" mkdir -p "/home/$username/homework" "/home/$username/projects"
 done
-
 echo "Successfully created users"
+
+#gives user 1/Loki a homework1 file with the word "answers" in it
+    touch "/home/Loki/homework/homework1.txt"
+    echo "My Answers" >> "/home/$Loki/homework/homework1.txt"
+done
+echo "Successfully created homework files for each user"
+#creates a hard link to that file in user 2/Kullervo's homework directory, and a symbolic link to that file in user 3/Temple's homework directory.
+for username in "${usernames[@]}"
+do
+#Hard link
+ln "/home/Loki/homework/homework1.txt" "/home/Kullervo/homework/homework1.txt"
+#Symbolic link
+ln -s "/home/Temple/homework/homework1.txt" "/home/Loki/homework/homework1.txt"
 
 for username in "${usernames[@]}"
 do
-    touch "/home/$username/homework/homework1.txt"
+    echo "/home/$Loki/homework/homework1.txt" "/home/$username/homework/homework1.txt" 
 done
 
-echo "Successfully created homework files for each user"
-
-#cat frost.txt | sort >> sorted.txt print echo the hting into that
+#ln ~/CourseFiles/Cybersecurity/documents/anthem.txt anthem2.txt hard link
+#ln -s ~/CourseFiles/Cybersecurity/documents/anthem.txt anthem3.txt symbolic link
